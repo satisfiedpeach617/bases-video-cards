@@ -1,0 +1,86 @@
+/*
+  video cards: layout only. that's it. HOWEVER,
+  i still feel attacked.
+
+  sooo... i had to beat this with a stick to get it to work. the built-in
+  cards view is a bunch of wack that nearly drove me mad. absolute
+  positioning. fixed heights. contain: strict. who hurt you, obsidian.
+
+  it should work with obsidian's base styles without overriding any custom
+  css. tested on my theme-heavy vault and it doesn't display weird at all.
+  ... thank the gods for that. now i can watch my 12 videos at once in
+  peace. proceeds to watch all of cyberpunk edgerunners at the same time.
+
+  the built-in cards rules had to be nuked though (only inside this view,
+  your normal cards are untouched cause i am nice). so. yuh.
+  hence the !importants. yes, all of them. literally what do you want from me
+  I TRIED MY BEST.
+
+  also, works two ways: raw video files (mp4, webm, mov, m4v, and images
+  too) AND videos in notes if you use the properties box to link one,
+  like cover_video: "[[clip.mp4]]", then pick that property as
+  "video property" in the view settings. easy. simple.
+  this plugin as a whole totally didnt take me damn near a week to build.
+  everybody clap plz.
+*/
+
+.vc-view.bases-cards-container {
+  position: relative;
+  height: auto !important;
+  padding: var(--bases-cards-group-padding, var(--size-4-3));
+}
+
+.vc-view .vc-grid.bases-cards-group {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(var(--vc-card-width, 200px), 1fr));
+  grid-template-rows: none !important;
+  grid-auto-rows: auto !important;
+  gap: var(--size-4-3);
+}
+
+.vc-view .vc-card.bases-cards-item {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  contain: layout paint !important;
+  min-width: 0;
+  cursor: var(--cursor);
+}
+
+.vc-view .vc-card .vc-cover.bases-cards-cover {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 1 / var(--vc-ratio, 0.55) !important;
+  overflow: hidden;
+}
+
+.vc-view .vc-cover > video,
+.vc-view .vc-cover > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--vc-fit, cover);
+  display: block;
+}
+
+.vc-view .vc-group-heading {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin: var(--size-4-4) 0 var(--size-4-2);
+}
+
+.vc-view .vc-group-heading:first-child {
+  margin-top: 0;
+}

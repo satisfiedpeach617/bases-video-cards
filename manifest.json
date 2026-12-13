@@ -1,0 +1,9 @@
+{
+  "id": "bases-video-cards",
+  "name": "Bases Video Cards",
+  "version": "1.0.0",
+  "minAppVersion": "1.10.0",
+  "description": "A Bases view that shows notes as cards with looping cover videos because who doesn't want to watch 12 videos all at once?",
+  "author": "Peach",
+  "isDesktopOnly": false
+}
